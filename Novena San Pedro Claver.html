@@ -1,0 +1,557 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Novena San Pedro Claver</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* Layout: una noche de Belén — cielo azul profundo, dorado de estrella, rojo y verde de pesebre; pestañas arriba, contenido en tarjetas cálidas */
+:root{
+  --night:#0f1a36; --night-2:#16244a; --panel:#1c2c57; --panel-2:#243769;
+  --gold:#f2c14e; --gold-soft:#f7dd94; --red:#e0485f; --green:#3fae74; --sky:#7fb6ff;
+  --fg:#f5f1e6; --muted:#b9c3dd; --line:rgba(242,193,78,.28);
+  --paper:#fbf4e2; --ink:#2a2418;
+  --display:"Baloo 2","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--night)}
+#sparkles{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0}
+p{margin:0}
+
+/* garland */
+.garland{position:relative;z-index:2;height:34px;overflow:hidden}
+.garland svg{display:block;width:100%;height:34px}
+.bulb{animation:blink 1.6s infinite ease-in-out}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+
+/* nav */
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(15,26,54,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabs-inner{max-width:980px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));scrollbar-width:none}
+.tab{flex:0 0 auto;font-family:var(--display);font-weight:700;font-size:16px;color:var(--muted);background:transparent;border:2px solid transparent;border-radius:999px;padding:6px 16px;cursor:pointer;transition:all .25s}
+.tab:hover{color:var(--fg);border-color:var(--line)}
+.tab[aria-selected="true"]{background:var(--gold);color:var(--night);transform:translateY(-1px);box-shadow:0 4px 18px rgba(242,193,78,.35)}
+button:focus-visible,.daycard:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+
+section.view{display:none;padding-top:24px}
+section.view.active{display:block;animation:rise .5s ease both}
+@keyframes rise{from{transform:translateY(14px)}to{transform:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
+.hero>*{min-width:0}
+.eyebrow{font-family:var(--display);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green);font-size:14px}
+.hero h1{font-size:clamp(38px,6vw,62px);color:var(--gold);margin-top:6px;text-shadow:0 0 28px rgba(242,193,78,.35)}
+.hero h1 span{display:block;color:var(--fg);font-size:.62em}
+.hero .when{margin-top:12px;color:var(--muted);font-weight:600}
+.quote{margin-top:18px;font-style:italic;color:var(--gold-soft);border-left:3px solid var(--red);padding-left:12px}
+.collab{margin-top:20px}
+.collab h3{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+.collab ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.collab li{background:var(--panel);border:1px solid var(--line);padding:4px 12px;border-radius:999px;font-weight:600;font-size:15px}
+.scene{width:100%;max-width:100%;height:auto;border-radius:22px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.twinkle{animation:tw 2.4s infinite ease-in-out}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+.bigstar{transform-origin:200px 42px;animation:pulse 3s infinite ease-in-out}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.glow{animation:glow 3s infinite ease-in-out}
+@keyframes glow{0%,100%{opacity:.35}50%{opacity:.7}}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3.5s infinite ease-in-out}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+
+.countdown{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between;background:linear-gradient(120deg,var(--red),#b3283f);border-radius:20px;padding:16px 20px;box-shadow:0 10px 30px rgba(224,72,95,.3)}
+.countdown strong{font-family:var(--display);font-size:24px;display:block;line-height:1.1}
+.btn{font-family:var(--display);font-weight:700;font-size:16px;border:0;border-radius:14px;padding:10px 18px;cursor:pointer;transition:transform .15s,box-shadow .2s;color:var(--night);background:var(--gold)}
+.btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 8px 22px rgba(242,193,78,.35)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--fg);border:2px solid var(--line)}
+.btn.ghost:hover{border-color:var(--gold);box-shadow:none}
+.btn.light{background:var(--fg);color:var(--night)}
+
+h2.sec{font-size:clamp(28px,4vw,38px);color:var(--gold);display:flex;align-items:center;gap:12px;margin-top:36px;margin-bottom:14px}
+h2.sec svg{width:40px;height:40px;flex:none}
+.lead{color:var(--muted);max-width:62ch}
+
+/* calendar grid */
+.grid9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.daycard{position:relative;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 14px 14px 72px;cursor:pointer;color:var(--fg);font-family:var(--body);transition:transform .2s,background .2s,border-color .2s;min-height:96px;animation:pop .5s ease both}
+.daycard:hover{transform:translateY(-4px) rotate(-.5deg);background:var(--panel-2);border-color:var(--gold)}
+.daycard .ic{position:absolute;left:12px;top:14px;width:48px;height:48px}
+.daycard .n{font-family:var(--display);font-weight:800;color:var(--gold);font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.daycard .t{font-family:var(--display);font-weight:700;font-size:19px;line-height:1.15}
+.daycard .g{font-size:14px;color:var(--muted);margin-top:4px}
+.daycard.today{border:2px solid var(--gold);box-shadow:0 0 0 4px rgba(242,193,78,.18)}
+.daycard.today::after{content:"HOY";position:absolute;right:10px;top:10px;background:var(--red);color:#fff;font-family:var(--display);font-weight:800;font-size:12px;padding:1px 8px;border-radius:999px}
+@keyframes pop{from{transform:scale(.94)}to{transform:none}}
+.note{margin-top:16px;background:rgba(224,72,95,.14);border:1px solid rgba(224,72,95,.5);border-radius:14px;padding:12px 14px;font-size:15px;color:var(--fg)}
+
+/* day view */
+.daypicker{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.dp{flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:var(--panel);color:var(--fg);font-family:var(--display);font-weight:800;font-size:18px;cursor:pointer;transition:all .2s}
+.dp:hover{border-color:var(--gold)}
+.dp[aria-current="true"]{background:var(--gold);color:var(--night);border-color:var(--gold);transform:scale(1.1)}
+.dayhead{display:flex;gap:18px;align-items:center;margin-top:18px}
+.dayhead svg{width:86px;height:86px;flex:none;animation:bob 3s infinite ease-in-out}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.dayhead .date{font-family:var(--display);font-weight:700;color:var(--gold);letter-spacing:.06em;text-transform:uppercase;font-size:14px}
+.dayhead h2{font-size:clamp(30px,5vw,44px)}
+.cards{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;margin-top:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px 20px;min-width:0}
+.card h3{font-size:22px;display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.card h3 svg{width:30px;height:30px;flex:none}
+.card .time{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.steps{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.steps li{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.04);border-radius:12px;padding:8px 10px;cursor:pointer;transition:background .2s}
+.steps li:hover{background:rgba(255,255,255,.08)}
+.steps .chk{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:14px;color:var(--gold);transition:all .25s}
+.steps li.done .chk{background:var(--green);border-color:var(--green);color:#fff;transform:rotate(360deg)}
+.steps li.done .txt{opacity:.55;text-decoration:line-through;text-decoration-color:var(--green)}
+.variant{margin-top:12px;font-size:15px;color:var(--gold-soft)}
+.paper{background:var(--paper);color:var(--ink);border:0;position:relative;overflow:hidden}
+.paper h3{color:#a3263b}
+.paper p{font-size:18px;line-height:1.65}
+.paper .btn{margin-top:14px;background:#a3263b;color:#fff}
+.mini{display:grid;gap:12px;margin-top:16px}
+.mini .card p{font-size:16px}
+.mini b{color:var(--gold)}
+.navrow{display:flex;justify-content:space-between;gap:10px;margin-top:20px;flex-wrap:wrap}
+
+/* novena steps */
+.progress{height:10px;background:var(--panel);border-radius:999px;overflow:hidden;margin:14px 0 18px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--gold));border-radius:999px;transition:width .5s ease}
+.acc{display:grid;gap:10px}
+.acc-item{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .2s}
+.acc-item.open{border-color:var(--gold)}
+.acc-btn{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:none;border:0;color:var(--fg);padding:14px 16px;font-family:var(--display);font-weight:700;font-size:19px;cursor:pointer}
+.acc-btn .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--panel-2);display:grid;place-items:center;color:var(--gold);transition:all .3s}
+.acc-item.done .num{background:var(--green);color:#fff}
+.acc-btn .arr{margin-left:auto;transition:transform .3s;color:var(--gold)}
+.acc-item.open .arr{transform:rotate(180deg)}
+.acc-body{display:none;padding:0 18px 18px 62px}
+.acc-item.open .acc-body{display:block;animation:rise .35s ease both}
+.acc-body p+p{margin-top:10px}
+.prayer{font-size:18px;line-height:1.7}
+.rub{color:var(--red);font-style:italic;font-size:15px;filter:brightness(1.25)}
+.acc-body .btn{margin-top:14px}
+
+/* gozos */
+.coro{background:linear-gradient(135deg,var(--green),#2b8a5a);border-radius:20px;padding:18px;text-align:center;font-family:var(--display);font-weight:700;font-size:clamp(20px,3vw,26px);line-height:1.3;box-shadow:0 10px 30px rgba(63,174,116,.3)}
+.coro small{display:block;font-size:13px;letter-spacing:.14em;opacity:.85}
+.singer{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;text-align:center;min-height:260px;display:flex;flex-direction:column;justify-content:center;gap:16px}
+.singer .lbl{font-family:var(--display);font-weight:700;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;font-size:14px}
+.singer .verse{font-size:clamp(20px,3.2vw,28px);line-height:1.45;font-weight:600}
+.singer .verse.isCoro{color:var(--gold);font-family:var(--display);font-weight:800}
+.singer .verse.anim{animation:fadeSlide .45s ease both}
+@keyframes fadeSlide{from{transform:translateX(24px)}to{transform:none}}
+.singer .ctrl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.dots span{width:10px;height:10px;border-radius:50%;background:var(--panel-2);transition:all .3s}
+.dots span.on{background:var(--gold);transform:scale(1.3)}
+.all-verses{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.all-verses p{background:rgba(255,255,255,.04);border-radius:14px;padding:12px 14px;font-size:16px;text-align:center}
+details.more{margin-top:18px}
+details.more summary{cursor:pointer;font-family:var(--display);font-weight:700;color:var(--gold);font-size:18px}
+
+/* attendance */
+.addrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.addrow input{flex:1 1 200px;min-width:0;font:inherit;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--fg)}
+.addrow input:focus{outline:none;border-color:var(--gold)}
+.tablewrap{overflow-x:auto;margin-top:16px;border-radius:16px;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+th,td{padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.07);text-align:center}
+th{background:var(--panel-2);font-family:var(--display);color:var(--gold);font-weight:700}
+td.name{text-align:left;padding-left:12px;font-weight:600}
+td.name small{display:block;color:var(--muted);font-weight:400;font-size:13px}
+.att{width:30px;height:30px;border-radius:9px;border:2px solid var(--line);background:transparent;cursor:pointer;color:#fff;font-weight:800;transition:all .2s}
+.att.on{background:var(--green);border-color:var(--green);animation:pop .3s ease}
+.del{background:none;border:0;color:var(--muted);cursor:pointer;font-size:18px}
+.del:hover{color:var(--red)}
+tfoot td{font-family:var(--display);font-weight:700;color:var(--gold)}
+.hint{font-size:14px;color:var(--muted);margin-top:10px}
+
+/* reading overlay */
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(8,14,30,.94);display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 24px) max(20px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 24px) max(20px,env(safe-area-inset-left,0px))}
+.overlay[hidden]{display:none!important}
+.overlay .box{max-width:820px;max-height:100%;overflow:auto;background:var(--paper);color:var(--ink);border-radius:24px;padding:28px;animation:pop .35s ease both}
+.overlay h3{color:#a3263b;font-size:28px;margin-bottom:12px}
+.overlay p{font-size:clamp(20px,2.6vw,26px);line-height:1.6}
+.overlay .btn{margin-top:18px;background:#a3263b;color:#fff}
+
+footer{margin-top:44px;text-align:center;color:var(--muted);font-size:14px}
+footer .row{display:flex;justify-content:center;gap:18px;margin-bottom:8px}
+footer svg{width:44px;height:44px}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr}
+  .hero .art{order:-1}
+  .grid9{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards{grid-template-columns:1fr}
+  .all-verses{grid-template-columns:1fr}
+  .acc-body{padding-left:18px}
+}
+@media (max-width:440px){
+  .grid9{grid-template-columns:1fr}
+  .dayhead svg{width:64px;height:64px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+
+<canvas id="sparkles" aria-hidden="true"></canvas>
+
+<!-- Íconos -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="i-star" viewBox="0 0 64 64"><path d="M32 2 L36 26 L60 30 L36 34 L32 62 L28 34 L4 30 L28 26Z" fill="#f2c14e"/><path d="M32 14 L34 28 L46 30 L34 32 L32 46 L30 32 L18 30 L30 28Z" fill="#fff7d6"/></symbol>
+  <symbol id="i-world" viewBox="0 0 64 64"><circle cx="30" cy="36" r="22" fill="#4a90c2"/><ellipse cx="22" cy="30" rx="9" ry="11" fill="#5baa5e"/><ellipse cx="38" cy="44" rx="8" ry="7" fill="#5baa5e"/><path d="M50 6c-4-4-10 0-8 5 1 3 8 8 8 8s7-5 8-8c2-5-4-9-8-5z" fill="#e0485f"/></symbol>
+  <symbol id="i-angel" viewBox="0 0 64 64"><path d="M32 30 C14 14 6 30 22 38Z M32 30 C50 14 58 30 42 38Z" fill="#eaf2fa"/><path d="M24 62 L40 62 L36 30 L28 30Z" fill="#fff"/><rect x="26" y="44" width="12" height="3" fill="#f2c14e"/><circle cx="32" cy="24" r="7" fill="#e9c9a4"/><path d="M25 22 a7 7 0 0 1 14 0z" fill="#e7b84a"/><ellipse cx="32" cy="12" rx="8" ry="2.5" fill="none" stroke="#f2c14e" stroke-width="2"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 64 64"><path d="M32 56 C8 38 6 22 16 14 C24 8 30 14 32 18 C34 14 40 8 48 14 C58 22 56 38 32 56Z" fill="#e0485f"/><path d="M20 20 c3-3 7-2 8 1" stroke="#fff" stroke-opacity=".5" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-hammer" viewBox="0 0 64 64"><rect x="29" y="22" width="6" height="38" rx="2" fill="#a0703f" transform="rotate(-30 32 40)"/><rect x="16" y="10" width="28" height="12" rx="3" fill="#8b98a5" transform="rotate(-30 32 16)"/><rect x="4" y="52" width="26" height="8" rx="2" fill="#7a4e2d"/></symbol>
+  <symbol id="i-donkey" viewBox="0 0 64 64"><g fill="#8c8c8c"><ellipse cx="28" cy="36" rx="18" ry="9"/><path d="M40 32 L48 14 L54 16 L46 36Z"/><ellipse cx="53" cy="16" rx="8" ry="5"/><path d="M48 12 L46 2 L51 10Z M53 11 L54 1 L57 10Z"/></g><g fill="#5e5e5e"><rect x="14" y="40" width="4" height="18"/><rect x="21" y="40" width="4" height="18"/><rect x="34" y="40" width="4" height="18"/><rect x="40" y="40" width="4" height="18"/></g><rect x="22" y="28" width="12" height="5" fill="#e0485f"/><circle cx="54" cy="14" r="1.2" fill="#000"/></symbol>
+  <symbol id="i-lantern" viewBox="0 0 64 64"><circle cx="32" cy="6" r="4" fill="none" stroke="#7a4e2d" stroke-width="2.5"/><path d="M20 16 L32 9 L44 16Z" fill="#7a4e2d"/><rect x="21" y="16" width="22" height="36" fill="#ffe7a0" stroke="#7a4e2d" stroke-width="3"/><rect x="28" y="34" width="8" height="14" fill="#e0485f"/><path d="M32 22 c-4 5-2 9 0 11 c2-2 4-6 0-11z" fill="#f2a900"/><rect x="17" y="52" width="30" height="5" fill="#7a4e2d"/></symbol>
+  <symbol id="i-manger" viewBox="0 0 64 64"><path d="M10 58 L40 30 M54 58 L24 30" stroke="#a0703f" stroke-width="5"/><path d="M6 30 L58 30 L52 42 L12 42Z" fill="#a0703f"/><path d="M8 30 q24 -10 48 0" fill="#e8c66a"/><ellipse cx="30" cy="27" rx="11" ry="5" fill="#fffdf5"/><circle cx="42" cy="26" r="4" fill="#e9c9a4"/><circle cx="42" cy="26" r="7" fill="none" stroke="#f2c14e" stroke-width="1.5"/></symbol>
+  <symbol id="i-sheep" viewBox="0 0 64 64"><g fill="#3a3a3a"><rect x="16" y="42" width="4" height="14"/><rect x="24" y="42" width="4" height="14"/><rect x="36" y="42" width="4" height="14"/><rect x="44" y="42" width="4" height="14"/></g><g fill="#fff" stroke="#cfcfcf"><circle cx="18" cy="32" r="9"/><circle cx="28" cy="26" r="10"/><circle cx="40" cy="27" r="10"/><circle cx="46" cy="36" r="8"/><circle cx="22" cy="40" r="8"/><circle cx="34" cy="40" r="9"/><circle cx="32" cy="33" r="11"/></g><ellipse cx="54" cy="30" rx="7" ry="8" fill="#3a3a3a"/><circle cx="56" cy="28" r="1.5" fill="#fff"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 64 64"><path d="M10 50 C16 44 14 14 32 14 C50 14 48 44 54 50Z" fill="#f2c14e"/><rect x="8" y="48" width="48" height="5" rx="2" fill="#a8841c"/><circle cx="32" cy="57" r="4" fill="#a8841c"/><path d="M22 6 q10 6 20 0" stroke="#3fae74" stroke-width="5" fill="none"/><circle cx="32" cy="9" r="4" fill="#e0485f"/></symbol>
+  <symbol id="i-candle" viewBox="0 0 64 64"><ellipse cx="32" cy="58" rx="16" ry="4" fill="#f2c14e"/><rect x="24" y="26" width="16" height="32" rx="2" fill="#e0485f"/><path d="M32 6 c-8 10-4 16 0 18 c4-2 8-8 0-18z" fill="#f2a900"/><path d="M32 12 c-3 5-2 8 0 10 c2-2 3-5 0-10z" fill="#fff3b0"/></symbol>
+  <symbol id="i-kids" viewBox="0 0 64 64"><g stroke-width="4.5" stroke-linecap="round" fill="none"><g stroke="#e0485f"><path d="M14 30 L12 42 L6 50 M12 42 L18 52 M14 33 L6 30 M14 33 L22 28"/></g><g stroke="#3fae74"><path d="M32 26 L30 40 L24 50 M30 40 L38 52 M32 30 L24 26 M32 30 L40 24"/></g><g stroke="#7fb6ff"><path d="M50 30 L48 42 L42 50 M48 42 L54 52 M50 33 L42 30 M50 33 L58 28"/></g></g><circle cx="15" cy="24" r="5" fill="#e9c9a4"/><circle cx="33" cy="20" r="5.5" fill="#e9c9a4"/><circle cx="51" cy="24" r="5" fill="#e9c9a4"/></symbol>
+  <symbol id="i-book" viewBox="0 0 64 64"><rect x="4" y="50" width="56" height="6" fill="#a3263b"/><path d="M32 48 C22 44 12 44 6 48 L6 14 C12 10 22 10 32 14Z M32 48 C42 44 52 44 58 48 L58 14 C52 10 42 10 32 14Z" fill="#fffdf5" stroke="#b9a27a" stroke-width="1.5"/><rect x="42" y="4" width="3" height="18" fill="#f2c14e"/><rect x="38" y="9" width="11" height="3" fill="#f2c14e"/></symbol>
+ </defs>
+</svg>
+
+<div class="garland" aria-hidden="true"><svg id="garland" preserveAspectRatio="none"></svg></div>
+
+<nav class="tabs" aria-label="Secciones">
+ <div class="tabs-inner" role="tablist">
+  <button class="tab" role="tab" data-view="inicio">Inicio</button>
+  <button class="tab" role="tab" data-view="dias">Los 9 días</button>
+  <button class="tab" role="tab" data-view="novena">Rezar la Novena</button>
+  <button class="tab" role="tab" data-view="gozos">Gozos</button>
+  <button class="tab" role="tab" data-view="asistencia">Asistencia</button>
+ </div>
+</nav>
+
+<div class="wrap">
+
+<!-- INICIO -->
+<section class="view" id="v-inicio">
+ <div class="hero">
+  <div>
+   <div class="eyebrow">Parroquia San Pedro Claver</div>
+   <h1>Novena de Aguinaldos <span>para niños</span></h1>
+   <p class="when">16 al 24 de diciembre de 2026 · de 9:00 a 11:30 de la mañana</p>
+   <p class="quote">«Hoy les ha nacido un Salvador, que es el Mesías, el Señor.» (Lc 2,11)</p>
+   <div class="collab"><h3>Colaboradores</h3>
+    <ul><li>David Santiago Ramírez</li><li>Ashley Brigitte Pedraza</li><li>Thara Shleny Reyes</li></ul>
+   </div>
+  </div>
+  <div class="art">
+   <svg class="scene" viewBox="0 0 400 260" role="img" aria-label="Pesebre de Belén bajo la estrella">
+    <defs>
+     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1430"/><stop offset="1" stop-color="#22366b"/></linearGradient>
+     <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3b0" stop-opacity=".9"/><stop offset="1" stop-color="#f2c14e" stop-opacity="0"/></radialGradient>
+     <radialGradient id="inner" cx=".5" cy=".75" r=".6"><stop offset="0" stop-color="#f7dd94" stop-opacity=".75"/><stop offset="1" stop-color="#3b2617" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="400" height="260" fill="url(#sky)"/>
+    <g id="skystars" fill="#fff"></g>
+    <circle cx="200" cy="42" r="40" fill="url(#halo)" class="glow"/>
+    <path d="M200 42 L180 120 L220 120Z" fill="#f7dd94" opacity=".12"/>
+    <g class="bigstar"><path d="M200 12 L205 37 L230 42 L205 47 L200 82 L195 47 L170 42 L195 37Z" fill="#f2c14e"/><path d="M200 30 L202 40 L212 42 L202 44 L200 54 L198 44 L188 42 L198 40Z" fill="#fff"/></g>
+    <path d="M0 215 C70 190 120 220 200 205 C280 190 330 215 400 200 L400 260 L0 260Z" fill="#2e4a33"/>
+    <path d="M0 235 C100 222 300 228 400 222 L400 260 L0 260Z" fill="#3d6b45"/>
+    <!-- stable -->
+    <rect x="112" y="128" width="176" height="96" fill="#3b2617"/>
+    <ellipse cx="200" cy="200" rx="80" ry="60" fill="url(#inner)" class="glow"/>
+    <rect x="104" y="124" width="12" height="102" fill="#7a4e2d"/><rect x="284" y="124" width="12" height="102" fill="#7a4e2d"/>
+    <path d="M86 132 L200 86 L314 132 L306 140 L200 98 L94 140Z" fill="#8a5a36"/>
+    <rect x="112" y="220" width="176" height="6" fill="#d8b45a"/>
+    <!-- manger + baby -->
+    <path d="M178 222 L212 196 M222 222 L188 196" stroke="#a0703f" stroke-width="4"/>
+    <path d="M172 196 L228 196 L222 208 L178 208Z" fill="#a0703f"/>
+    <path d="M174 196 q26 -8 52 0" fill="#e8c66a"/>
+    <ellipse cx="196" cy="192" rx="13" ry="6" fill="#fffdf5"/><circle cx="211" cy="190" r="4.5" fill="#e9c9a4"/>
+    <circle cx="211" cy="190" r="8" fill="none" stroke="#f2c14e" stroke-width="1.5" class="glow"/>
+    <!-- Mary -->
+    <g><path d="M134 222 L162 222 L154 176 L142 176Z" fill="#f1ece0"/><path d="M137 172 C136 156 160 156 159 172 L156 200 L140 200Z" fill="#2f5d8a"/><circle cx="148" cy="168" r="6.5" fill="#e9c9a4"/><circle cx="148" cy="168" r="10" fill="none" stroke="#f2c14e" stroke-width="1.5"/></g>
+    <!-- Joseph -->
+    <g><path d="M234 222 L266 222 L258 160 L242 160Z" fill="#7a4e2d"/><path d="M240 156 C240 140 260 140 260 156 L258 186 L242 186Z" fill="#6b8e4e"/><circle cx="250" cy="152" r="7" fill="#e9c9a4"/><circle cx="250" cy="152" r="11" fill="none" stroke="#f2c14e" stroke-width="1.5"/><path d="M272 222 L272 140 q0 -8 -7 -6" stroke="#4e3220" stroke-width="3" fill="none"/></g>
+    <!-- sheep & donkey outside -->
+    <use href="#i-sheep" x="40" y="196" width="44" height="44" class="sway"/>
+    <use href="#i-donkey" x="310" y="186" width="56" height="56"/>
+    <use href="#i-sheep" x="72" y="208" width="34" height="34" class="sway"/>
+   </svg>
+  </div>
+ </div>
+
+ <div class="countdown">
+  <div><span id="cd-small">Novena 2026</span><strong id="cd-big">…</strong></div>
+  <button class="btn light" id="cd-btn">Ver el día</button>
+ </div>
+
+ <h2 class="sec"><svg><use href="#i-star"/></svg>Calendario de las nueve jornadas</h2>
+ <p class="lead">Toca un día para ver su juego, la consideración y el compromiso.</p>
+ <div class="grid9" id="grid9"></div>
+ <div class="card paper" style="margin-top:16px"><h3><svg><use href="#i-star"/></svg>Cartelera «Nuestro camino a Belén»</h3><p>Cada día, al final de la novena, los niños agregan su pedacito a una misma cartelera (un pliego de papel o cartulina pegado en la pared). Cada día tiene su propia idea, así el 24 queda completa. Solo necesitan papel, colores y pegante o cinta.</p></div>
+ <p class="note"><b>Ojo con el sábado 19 y el domingo 20:</b> confirmen si la parroquia tiene misas o eventos a esa hora y si los niños asisten igual que entre semana. El 24 conviene avisar a las familias desde el día 1 que habrá compartir especial, por si alguien quiere colaborar con natilla o buñuelos.</p>
+</section>
+
+<!-- DIAS -->
+<section class="view" id="v-dias">
+ <div class="daypicker" id="daypicker" aria-label="Elegir día"></div>
+ <div id="dayview"></div>
+</section>
+
+<!-- NOVENA -->
+<section class="view" id="v-novena">
+ <h2 class="sec" style="margin-top:8px"><svg><use href="#i-candle"/></svg>Rezar la Novena</h2>
+ <p class="lead">Sigan los pasos en orden. Toquen «Listo, siguiente» al terminar cada parte y la barra avanza. Lo que está en rojo son indicaciones para quien dirige.</p>
+ <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+ <div class="acc" id="acc"></div>
+ <div class="navrow"><button class="btn ghost" id="reset-nov">Empezar de nuevo</button></div>
+</section>
+
+<!-- GOZOS -->
+<section class="view" id="v-gozos">
+ <h2 class="sec" style="margin-top:8px"><svg><use href="#i-bell"/></svg>Gozos al Niño Dios</h2>
+ <p class="lead">Un lector canta cada estrofa y todos responden el coro con palmas. Usen los botones para pasar estrofa por estrofa en pantalla grande.</p>
+ <div class="coro"><small>CORO · TODOS</small><span id="coro-text"></span></div>
+ <div class="singer">
+  <div class="lbl" id="sing-lbl">Estrofa 1</div>
+  <div class="verse" id="sing-verse"></div>
+  <div class="dots" id="dots"></div>
+  <div class="ctrl"><button class="btn ghost" id="sing-prev">Anterior</button><button class="btn" id="sing-next">Siguiente</button></div>
+ </div>
+ <details class="more"><summary>Ver todas las estrofas</summary><div class="all-verses" id="all-verses"></div></details>
+</section>
+
+<!-- ASISTENCIA -->
+<section class="view" id="v-asistencia">
+ <h2 class="sec" style="margin-top:8px"><svg><use href="#i-kids"/></svg>Hoja de asistencia</h2>
+ <p class="lead">Escriban el nombre de cada niño y marquen los días que vino. Pueden anotar edad, acudiente o alergias en el mismo campo, separados por comas.</p>
+ <form class="addrow" id="addform">
+  <input id="kidname" placeholder="Nombre del niño(a), edad, acudiente, alergias" autocomplete="off">
+  <button class="btn" type="submit">Agregar</button>
+ </form>
+ <div class="tablewrap"><table><thead><tr><th style="text-align:left;padding-left:12px">Niño(a)</th><th>16</th><th>17</th><th>18</th><th>19</th><th>20</th><th>21</th><th>22</th><th>23</th><th>24</th><th></th></tr></thead><tbody id="tbody"></tbody><tfoot><tr id="tfoot"></tr></tfoot></table></div>
+ <p class="hint">La lista se guarda solo en este celular o computador. Si la llenan en otro equipo, no aparecerá aquí.</p>
+</section>
+
+<footer>
+ <div class="row" aria-hidden="true"><svg><use href="#i-sheep"/></svg><svg><use href="#i-angel"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-angel"/></svg><svg><use href="#i-donkey"/></svg></div>
+ Parroquia San Pedro Claver · Novena de Aguinaldos 2026
+</footer>
+</div>
+
+<div class="overlay" id="overlay" hidden><div class="box" role="dialog" aria-modal="true" aria-labelledby="ov-title"><h3 id="ov-title"></h3><p id="ov-text"></p><button class="btn" id="ov-close">Cerrar</button></div></div>
+
+<script>
+const DATA = {"dias": [["1", "Miércoles 16 de diciembre", "Dios nos amó primero", "Congelados", "Galletas y jugo"], ["2", "Jueves 17 de diciembre", "María dice SÍ a Dios", "Simón dice", "Galletas y jugo"], ["3", "Viernes 18 de diciembre", "María visita a su prima Isabel", "Mar y tierra + Semáforo", "Pan, galletas y jugo"], ["4", "Sábado 19 de diciembre", "José confía en Dios", "El barco se hunde", "Galletas y jugo"], ["5", "Domingo 20 de diciembre", "El viaje a Belén", "El gato y el ratón", "Fruta picada y galletas"], ["6", "Lunes 21 de diciembre", "No hay posada", "Lobo, ¿estás ahí?", "Galletas y jugo"], ["7", "Martes 22 de diciembre", "Un pesebre muy sencillo", "Relevos de animales", "Galletas y chocolate o jugo"], ["8", "Miércoles 23 de diciembre", "Los pastores y los ángeles", "Tingo, tingo, tango", "Galletas y jugo"], ["9", "Jueves 24 de diciembre", "¡Nació el Niño Jesús!", "Estatuas y fiesta de baile", "Natilla y buñuelos (compartir especial)"]], "J": [{"n": "1", "fecha": "Miércoles 16 de diciembre", "tema": "Dios nos amó primero", "juego": "La gran búsqueda de estrellas", "desc": "Antes de que lleguen, esconda estrellas de cartulina por el salón o el patio (en lugares seguros). Se forman equipos y salen a buscarlas. Algunas estrellas tienen escrita una palabra bonita: <i>amor, paz, alegría, perdón, familia, amistad</i>. Gana el equipo que traiga más, pero todas las estrellas se pegan juntas alrededor del pesebre: 'así de grande es el amor de Dios'.", "pesebre": "Se pone la estrella grande sobre el pesebre vacío.", "cons": "Antes de que existieran el sol, la luna, los animales y las personas, Dios ya existía y ya nos amaba. Él hizo todas las cosas bonitas del mundo: las montañas, el mar, las flores y las estrellas. Pero lo más especial que creó fuimos nosotros. Cuando las personas se alejaron de Dios por el pecado, Él no se olvidó de nosotros. Dios Padre tuvo una idea llena de amor: enviar a su propio Hijo, Jesús, para que viniera a vivir con nosotros, como un niño pequeño, y nos enseñara el camino para volver a Él. Por eso estos nueve días nos preparamos: ¡Jesús viene porque Dios nos ama muchísimo!", "preg": "¿Cómo sabemos que alguien nos quiere? ¿Qué cosas bonitas nos regaló Dios?", "comp": "Dar gracias a Dios por algo bonito antes de dormir."}, {"n": "2", "fecha": "Jueves 17 de diciembre", "tema": "María dice SÍ a Dios", "juego": "El ángel dice…", "desc": "Como 'Simón dice', pero quien da las órdenes es un 'ángel' (un animador con alas). Solo se obedece cuando dice 'El ángel dice…': <i>El ángel dice: salten como conejos… El ángel dice: hagan una reverencia… Den una vuelta</i> (¡ese no!). Al final se explica: María escuchó con atención al ángel Gabriel y dijo SÍ a Dios con todo su corazón.", "pesebre": "Se coloca la figura de la Virgen María.", "cons": "En un pueblito llamado Nazaret vivía una joven muy buena llamada María. Un día, mientras oraba, se le apareció el ángel Gabriel y le dijo: 'Alégrate, María, Dios está contigo'. María se asustó un poquito, pero el ángel le explicó que Dios la había escogido para ser la mamá de Jesús, el Hijo de Dios. María no entendía todo, pero confiaba en Dios, y respondió: 'Aquí está la servidora del Señor, que se haga en mí lo que tú dices'. ¡María dijo SÍ! Gracias a su sí, Jesús empezó a crecer en su pancita. Nosotros también podemos decirle sí a Dios cuando obedecemos, cuando ayudamos y cuando somos buenos con los demás.", "preg": "¿Qué cosas nos pide Dios que hagamos? ¿Es fácil decir que sí cuando nos piden ayuda?", "comp": "Decir «sí» con alegría cuando mamá o papá te pidan ayuda."}, {"n": "3", "fecha": "Viernes 18 de diciembre", "tema": "María visita a su prima Isabel", "juego": "Corre, corre a visitar", "desc": "Se ubican aros o pañoletas en el piso ('casas'), uno menos que el número de niños. Mientras suena un villancico, todos caminan o trotan alrededor; cuando para la música, cada uno corre a 'visitar' una casa. Quien queda sin casa no sale: se une al animador para dar 'abrazos de bienvenida' en la siguiente ronda. Al final todos terminan juntos.", "pesebre": "Se colocan casitas o el paisaje de Belén alrededor.", "cons": "Cuando el ángel visitó a María, también le contó que su prima Isabel, que ya era mayor, iba a tener un bebé. María no se quedó quieta pensando en ella misma: se puso en camino por las montañas para ir a ayudar a su prima. Cuando llegó y la saludó, el bebé que Isabel tenía en su pancita, que luego sería Juan Bautista, ¡saltó de alegría! Isabel exclamó llena de gozo que María era bendita entre todas las mujeres. María llevaba a Jesús dentro de ella, y por eso donde llegaba, llevaba alegría. Nosotros también llevamos a Jesús a otros cuando visitamos, ayudamos y alegramos a los demás.", "preg": "¿A quién podemos visitar o ayudar en estos días? ¿Cómo nos sentimos cuando alguien viene a ayudarnos?", "comp": "Darle un abrazo a alguien de tu casa."}, {"n": "4", "fecha": "Sábado 19 de diciembre", "tema": "José confía en Dios", "juego": "Los carpinteros de Nazaret", "desc": "San José era carpintero. Por equipos, los niños hacen relevos: cada uno corre, trae un vaso plástico y lo pone en la torre de su equipo. Gana la torre más alta que se mantenga en pie 10 segundos. Variante para mayores: construir una 'casita' con los vasos y los bloques. Se explica que José trabajaba con sus manos para cuidar a María y a Jesús.", "pesebre": "Se coloca la figura de San José junto a María.", "cons": "María estaba comprometida para casarse con José, un hombre bueno y trabajador, carpintero de Nazaret. Cuando José supo que María esperaba un bebé, se preocupó y no sabía qué hacer. Pero una noche, mientras dormía, un ángel le habló en sueños: 'José, no tengas miedo de recibir a María, porque el bebé que espera viene del Espíritu Santo. Le pondrás por nombre Jesús'. Al despertar, José hizo lo que el ángel le pidió. Confió en Dios y cuidó a María con mucho amor. José nos enseña a confiar en Dios aun cuando no entendemos todo, y a cuidar a nuestra familia.", "preg": "¿Quiénes nos cuidan en nuestra casa? ¿Cómo podemos cuidar nosotros a nuestra familia?", "comp": "Guardar tus juguetes sin que te lo pidan."}, {"n": "5", "fecha": "Domingo 20 de diciembre", "tema": "El viaje a Belén", "juego": "El camino del burrito", "desc": "Arme un circuito de obstáculos: pasar por debajo de una cuerda ('las montañas'), saltar almohadas ('las piedras del camino'), zigzag entre conos ('los caminos de Judea'). Por parejas, un niño es 'José' y lleva de la mano a 'María', que carga el burrito de peluche con cuidado. Lo importante no es llegar primero, sino llegar juntos y sin dejar caer al burrito.", "pesebre": "Se colocan el burro y el buey.", "cons": "Un día el emperador ordenó que todas las personas fueran a anotarse en la ciudad de donde venía su familia. José era de la familia del rey David, que era de Belén, así que tuvo que viajar hasta allá con María, aunque ella estaba a punto de tener a su bebé. El camino era largo, de muchos días, con montañas, frío y piedras. Dicen que María iba en un burrito y José caminaba a su lado, cuidándola. A pesar del cansancio, no se quejaban: iban juntos y confiaban en Dios. Así también nosotros, cuando las cosas son difíciles, podemos seguir adelante con paciencia y con la ayuda de Dios.", "preg": "¿Alguna vez hicimos un viaje largo? ¿Qué nos ayuda cuando estamos cansados o algo es difícil?", "comp": "Hacer una tarea sin quejarte. ¡Con una sonrisa!"}, {"n": "6", "fecha": "Lunes 21 de diciembre", "tema": "No hay posada", "juego": "¿Hay posada?", "desc": "Se pegan en las paredes hojas con dibujos de puertas o casitas; detrás de algunas, el animador escondió una carita feliz. Por equipos, los niños corren a 'tocar la puerta' y preguntan en voz alta '¿Hay posada?'. Si la hoja no tiene carita, el equipo responde '¡No hay posada!' y sigue buscando. El equipo que encuentra la última puerta con carita gana y todos cantan juntos. Se explica que María y José tocaron muchas puertas.", "pesebre": "Se coloca un farol o luz al lado del establo.", "cons": "Cuando María y José por fin llegaron a Belén, ya era de noche y hacía frío. La ciudad estaba llena de gente que también había venido a anotarse. José tocaba puerta tras puerta buscando un lugar donde descansar, porque María ya iba a tener a su bebé. Pero en todas partes le decían: 'No hay lugar, no hay posada'. Imagínense lo triste y cansados que estaban. Aun así, no perdieron la esperanza. Hoy Jesús también toca la puerta de nuestro corazón. Le hacemos espacio cuando somos amables, cuando incluimos al que está solo y cuando compartimos.", "preg": "¿Cómo se siente cuando nadie nos quiere dejar jugar? ¿Cómo podemos hacerle 'posada' a Jesús en nuestro corazón?", "comp": "Invitar a jugar a alguien que esté solito."}, {"n": "7", "fecha": "Martes 22 de diciembre", "tema": "Un pesebre muy sencillo", "juego": "Armemos el pesebre gigante", "desc": "Esconda las piezas de un pesebre gigante de cartulina (establo, estrella, animales, paja, María, José; el Niño no). Los equipos buscan las piezas y, en relevos, las llevan a una pared o al piso para armarlo como un rompecabezas. Un equipo lleva 'paja' (papel picado) en cucharas o con las manos para el pesebre. Cuando está armado, todos admiran el pesebre: es sencillo, pero está lleno de amor.", "pesebre": "Se pone paja en el pesebre: el lugar donde acostarán al Niño.", "cons": "Por fin, alguien les ofreció a María y a José un lugar: un establo, una cuevita donde dormían los animales. No era una casa bonita ni un palacio, no tenía cama ni lujos; había paja, un buey y un burrito. Pero María y José lo aceptaron con humildad y lo arreglaron con cariño. Allí, en un pesebre, que es el lugar donde comen los animales, iba a nacer el Rey del cielo. Jesús escogió nacer pobre y sencillo para enseñarnos que lo más importante no son las cosas caras, sino el amor. Lo mejor que le podemos regalar a Jesús en Navidad es un corazón limpio y lleno de amor.", "preg": "¿Qué es más importante en Navidad: los regalos o estar juntos y querernos? ¿Cómo preparamos nuestro corazón para Jesús?", "comp": "Compartir un dulce o un juguete con alguien."}, {"n": "8", "fecha": "Miércoles 23 de diciembre", "tema": "Los pastores y los ángeles", "juego": "Pastores, ovejas y el lobo", "desc": "Un niño es el 'lobo' (con pañoleta) y otro el 'pastor'. Los demás son ovejas y se colocan detrás del pastor, agarrados de la cintura en fila. El lobo intenta tocar a la última oveja; el pastor abre los brazos para protegerla. Se cambian los roles varias veces. Para cerrar: un 'ángel' aparece gritando '¡Les traigo una gran alegría!' y todos corren en silencio a sentarse frente al pesebre.", "pesebre": "Se colocan los pastores, las ovejas y los ángeles.", "cons": "Cerca de Belén había unos pastores cuidando sus ovejas durante la noche. Eran personas sencillas y trabajadoras. De pronto, el cielo se llenó de luz y apareció un ángel que les dijo: 'No tengan miedo, les traigo una gran alegría: hoy les ha nacido un Salvador. Lo encontrarán envuelto en pañales y acostado en un pesebre'. Entonces muchísimos ángeles cantaban: '¡Gloria a Dios en el cielo y paz en la tierra!'. Los pastores fueron los primeros en recibir la buena noticia. Mañana, como ellos, iremos corriendo a encontrar al Niño Jesús. ¡Ya casi llega!", "preg": "¿Qué noticia alegre nos gusta contarle a los demás? ¿Por qué creen que Dios les avisó primero a los pastores?", "comp": "Contarle a tu familia lo que aprendiste hoy."}, {"n": "9", "fecha": "Jueves 24 de diciembre", "tema": "¡Nació el Niño Jesús!", "juego": "Gran fiesta de Navidad", "desc": "Fiesta para celebrar el cumpleaños de Jesús: baile de estatuas con villancicos (cuando para la música, todos se congelan como figuras del pesebre: pastor, oveja, ángel, burrito); desfile con instrumentos alrededor del salón; y, si se desea, un pequeño concurso del gorro navideño más bonito. Puede terminar con una 'procesión' en la que todos acompañan al Niño Jesús hasta el pesebre.", "pesebre": "Durante la Novena, un niño (o el más pequeño del grupo) coloca al Niño Jesús en el pesebre mientras todos cantan.", "cons": "Esa noche en Belén, en el establo sencillo, nació Jesús. María lo envolvió en pañales y lo acostó con mucho cariño sobre la paja del pesebre. José los cuidaba a los dos. Los animalitos le daban calor con su respiración, los pastores llegaron a adorarlo y los ángeles cantaban de alegría. ¡Dios se hizo un niño pequeñito para estar cerca de nosotros! Ese es el regalo más grande de la Navidad: Jesús, que viene a traernos amor, paz y alegría. Hoy le cantamos feliz cumpleaños y le decimos: 'Gracias, Niño Jesús, por venir a vivir con nosotros. Quédate siempre en nuestro corazón y en nuestras familias'.", "preg": "¿Qué le queremos regalar hoy al Niño Jesús? ¿Qué le pedimos para nuestras familias?", "comp": "Rezar en familia frente al pesebre esta noche."}], "ACT": {"1": ["Congelados", "La clásica 'lleva congelada'. Ideal para el primer día porque todos la conocen y gastan energía rápido.", ["Marquen los límites del espacio (hasta la pared, hasta la puerta) y díganlos en voz alta.", "Escojan 1 o 2 niños que 'la llevan'. Si el grupo es grande, uno de ustedes también puede llevarla.", "Quien es tocado queda congelado, quieto con los brazos abiertos.", "Un compañero libre lo descongela pasando por debajo de sus brazos o dándole un abrazo.", "Cada 3 minutos cambien a los que la llevan. Jueguen unas 5 o 6 rondas."], "Si hay muchos pequeños, que caminen en vez de correr (congelados caminando)."], "2": ["Simón dice", "Uno de ustedes es 'Simón' y da órdenes con movimiento. Solo se obedece si la orden empieza con 'Simón dice'.", ["Pongan a los niños en filas, frente a ustedes, con espacio para moverse.", "Den órdenes de movimiento: 'Simón dice: salten en un pie', 'Simón dice: corran en el puesto', 'Simón dice: hagan 5 sentadillas'.", "De vez en cuando den una orden sin 'Simón dice' (por ejemplo: 'Toquen el piso'). Quien la hace, pasa adelante a ayudar a Simón.", "Vayan cada vez más rápido para que sea más divertido.", "Cambien de Simón: dejen que algunos niños den las órdenes."], "Versión navideña: 'El ángel dice…' o 'Papá Noel dice…'."], "3": ["Mar y tierra + Semáforo", "Dos juegos de reacción rápida, sin nada más que la voz.", ["<b>Mar y tierra:</b> imaginen una línea en el piso (puede ser una línea de baldosas). De un lado es 'tierra' y del otro 'mar'.", "Todos empiezan en tierra. Cuando ustedes dicen 'mar', saltan al otro lado; 'tierra', regresan. Cambien rápido y engañen repitiendo la misma palabra.", "Quien se equivoca pasa a ayudar a decir las palabras. Jueguen unos 15 minutos.", "<b>Semáforo:</b> todos se mueven por el espacio. 'Verde' = corren, 'amarillo' = caminan, 'rojo' = se quedan quietos como estatuas.", "Agreguen colores nuevos: 'azul' = saltar como canguro, 'morado' = caminar como pato."], "En el semáforo pueden dejar que un niño sea el semáforo."], "4": ["El barco se hunde", "Juego para correr y formar grupos; ayuda a que los niños se conozcan.", ["Todos caminan o trotan por el espacio como si estuvieran en un barco que se mueve.", "Ustedes gritan: '¡El barco se hunde! ¡Salvavidas de 3!' (o de 2, de 4, de 5…).", "Los niños corren a abrazarse en grupos de ese número.", "Quienes quedan sin grupo no salen: hacen una 'penitencia' divertida (imitar un animal, cantar un pedacito de villancico) y vuelven a jugar.", "Cuando ya están en grupo, pídanles que se digan sus nombres. Jueguen unas 10 rondas."], "Antes de gritar el número, hagan que se muevan de otra forma: saltando, en cuclillas, como robots."], "5": ["El gato y el ratón", "Ronda tradicional; el gato persigue al ratón alrededor del círculo.", ["Los niños hacen un círculo grande tomados de la mano. Uno es el 'ratón' (dentro del círculo) y otro el 'gato' (afuera).", "El gato pregunta: '¿Ratón, ratón, qué haces en el rincón?' y el ratón responde: 'Comiendo un pedacito de turrón'. Gato: '¿Me das un poquito?' Ratón: '¡Agárrame si puedes!'", "El gato persigue al ratón entrando y saliendo del círculo. Los niños del círculo ayudan al ratón subiendo y bajando los brazos.", "Cuando el gato atrapa al ratón (o pasa un minuto), escogen otros dos niños.", "Procuren que pasen muchos niños; las persecuciones son cortas."], "Con grupos grandes, pongan dos gatos y dos ratones al mismo tiempo."], "6": ["Lobo, ¿estás ahí?", "Ronda cantada que termina en una persecución.", ["Uno de ustedes (o un niño) es el lobo y se queda un poco aparte, de espaldas.", "Los demás hacen una ronda y cantan: 'Juguemos en el bosque mientras el lobo no está. ¿Lobo, estás ahí?'", "El lobo responde cosas chistosas mientras se 'viste': 'Me estoy poniendo los pantalones… las medias… las botas…'.", "Cuando dice: '¡Sí, y voy a comerlos!', sale a perseguir a los niños, que corren a un lugar seguro que ustedes indicaron antes (por ejemplo una pared, lejos del pesebre).", "Al que atrapa se convierte en el siguiente lobo."], "Pueden poner dos lobos para que sea más emocionante."], "7": ["Relevos de animales", "Carreras por equipos imitando animales. No hace falta nada más que una línea de salida y una de llegada (paredes, puertas o baldosas).", ["Hagan 3 equipos (uno con cada uno de ustedes, así cada joven cuida y anima a su equipo) en filas detrás de la línea de salida.", "El primero de cada fila va hasta la otra pared y vuelve imitando el animal que ustedes digan; al llegar choca la mano del siguiente.", "Animales: canguro (saltando con pies juntos), pingüino (pasos cortos con los brazos pegados), cangrejo (de lado), rana (en cuclillas saltando), elefante (caminando lento y pesado).", "Cambien de animal en cada ronda. Gana el equipo que termine primero, pero celebren a todos.", "Terminen con una carrera de 'burritos' (en cuatro patas) en honor al burrito de Belén."], "Para los más pequeños, no hagan competencia: que todos vayan juntos imitando el animal."], "8": ["Tingo, tingo, tango", "Juego en círculo para pasar algo rápido. Sirve cualquier cosa: un zapato, una bufanda, una botella o una bola de papel.", ["Todos se sientan en círculo. Uno de ustedes se tapa los ojos y dice 'tingo, tingo, tingo…' mientras los niños pasan el objeto de mano en mano, rápido.", "Cuando dice '¡tango!', quien tiene el objeto en la mano cumple una penitencia activa.", "Penitencias: dar 10 saltos, correr una vuelta alrededor del círculo, bailar 10 segundos, imitar un animal, hacer 5 sentadillas.", "Pueden dejar que el niño que cumplió la penitencia sea el siguiente en decir 'tingo, tingo'.", "Para cerrar, hagan una penitencia grupal: todos corren una vuelta alrededor del círculo."], "Para que sea más activo, que el objeto se pase de pie y lanzándolo suavemente."], "9": ["Estatuas y fiesta de baile", "Último día: fiesta para celebrar el cumpleaños de Jesús. Solo se necesita música del celular.", ["Pongan villancicos alegres (por ejemplo <i>Mi burrito sabanero</i>, <i>Los peces en el río</i>, <i>Tutaina</i>).", "Todos bailan libremente. Cuando paran la música, se quedan como estatuas.", "Variante navideña: al parar, digan una figura del pesebre y todos se congelan como ella: pastor, oveja, ángel, burrito, rey mago.", "Después, repitan 1 o 2 juegos que más les hayan gustado a los niños durante la novena (pregúntenles).", "Cierren con un 'trencito' bailando por todo el salón."], "Si alguna familia trae gorros navideños, mejor, pero no hace falta."]}, "coro": "¡Dulce Jesús mío, mi Niño adorado,<br/>ven a nuestras almas, ven, no tardes tanto!", "estrofas": ["¡Oh, Sapiencia suma del Dios soberano,<br/>que a nivel de un niño te hayas rebajado!<br/>¡Oh, divino Niño, ven para enseñarnos<br/>la prudencia que hace verdaderos sabios!", "¡Oh, Adonaí potente que a Moisés hablando,<br/>de Israel al pueblo diste los mandatos!<br/>¡Ah, ven prontamente para rescatarnos,<br/>y que un niño débil muestre fuerte brazo!", "¡Oh, raíz sagrada de José, que en lo alto<br/>presentas al orbe tu fragante nardo!<br/>Dulcísimo Niño que has sido llamado<br/>lirio de los valles, bella flor del campo.", "¡Llave de David que abre al desterrado<br/>las cerradas puertas del regio palacio!<br/>¡Sácanos, oh Niño, con tu blanca mano,<br/>de la cárcel triste que labró el pecado!", "¡Oh, lumbre de Oriente, sol de eternos rayos,<br/>que entre las tinieblas tu esplendor veamos!<br/>Niño tan precioso, dicha del cristiano,<br/>luzca la sonrisa de tus dulces labios.", "¡Espejo sin mancha, santo de los santos,<br/>sin igual imagen del Dios soberano!<br/>¡Borra nuestras culpas, salva al desterrado,<br/>y en forma de niño, da al mísero amparo!", "¡Rey de las naciones, Emmanuel preclaro,<br/>de Israel anhelo, Pastor del rebaño!<br/>¡Niño que apacientas con suave cayado<br/>ya la oveja arisca, ya el cordero manso!", "¡Ábranse los cielos y llueva de lo alto<br/>bienhechor rocío como riego santo!<br/>¡Ven, hermoso Niño, ven, Dios humanado!<br/>¡Luce, hermosa estrella! ¡Brota, flor del campo!", "¡Ven, que ya María previene sus brazos,<br/>do su Niño vean, en tiempo cercano!<br/>¡Ven, que ya José, con anhelo sacro,<br/>se dispone a hacerse de tu amor sagrario!", "¡Del débil auxilio, del doliente amparo,<br/>consuelo del triste, luz del desterrado!<br/>¡Vida de mi vida, mi dueño adorado,<br/>mi constante amigo, mi divino hermano!", "¡Véante mis ojos, de ti enamorados!<br/>¡Bese ya tus plantas! ¡Bese ya tus manos!<br/>¡Prosternado en tierra, te tiendo los brazos,<br/>y aún más que mis frases, te dice mi llanto!", "¡Ven, Salvador nuestro, por quien suspiramos!<br/>¡Ven a nuestras almas! ¡Ven, no tardes tanto!"], "CART": [["Estrellas con nombre", "Cada niño escribe su nombre en una estrella de papel (o en una hoja recortada) y la pega en la parte de arriba de la cartelera. Título de la cartelera: «Nuestro camino a Belén»."], ["Mi «sí» a Dios", "Cada niño dibuja un corazón, escribe «SÍ» y lo pega en la cartelera, a la izquierda, donde empieza el camino."], ["Manos que ayudan", "Cada niño dibuja el contorno de su mano en una hoja, la recorta y la pega. Entre todos forman una cadena de manos."], ["La casita de Nazaret", "Cada niño escribe su nombre en un «ladrillo» de papel y lo pega para armar entre todos una casita grande."], ["Huellas del camino", "Cada niño recorta una huella de pie, escribe su nombre y la pega para formar el camino hacia Belén."], ["Puertas amables", "Cada niño dibuja una puerta y escribe adentro un gesto amable que puede hacer. Las pegan en fila, como las casas de Belén."], ["Paja para la cuna", "Cada niño pega unas tiras de papel amarillo, o un dibujo de paja, para armar la cuna del Niño Jesús en el centro."], ["Nuestras ovejitas", "Cada niño dibuja una oveja (con un círculo y cuatro patitas) y la pega alrededor, como el rebaño de los pastores."], ["¡Llegó el Niño Jesús!", "Peguen al Niño Jesús en el centro (un dibujo grande hecho entre todos). Cada niño escribe «Te regalo…» y pega su frase alrededor. ¡Cartelera terminada!"]]};
+const ICONS = {"1":"i-world","2":"i-angel","3":"i-heart","4":"i-hammer","5":"i-donkey","6":"i-lantern","7":"i-manger","8":"i-sheep","9":"i-star"};
+const $ = s => document.querySelector(s);
+const store = {get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* ---------- garland ---------- */
+(function(){
+  const svg=$('#garland'); const W=1000, n=24, cols=['#e0485f','#3fae74','#f2c14e','#7fb6ff'];
+  svg.setAttribute('viewBox',`0 0 ${W} 34`);
+  let d=`M0 4`; const step=W/n;
+  for(let i=0;i<n;i++) d+=` Q ${i*step+step/2} 22 ${(i+1)*step} 4`;
+  let h=`<path d="${d}" stroke="#2e4a33" stroke-width="2" fill="none"/>`;
+  for(let i=0;i<n;i++){const x=i*step+step/2;h+=`<ellipse class="bulb" cx="${x}" cy="20" rx="5" ry="8" fill="${cols[i%4]}" style="animation-delay:${(i%4)*.4}s"/>`}
+  svg.innerHTML=h;
+  const sk=$('#skystars'); let s='';
+  for(let i=0;i<45;i++){const x=Math.random()*400,y=Math.random()*120;if(x>150&&x<250&&y<90)continue;s+=`<circle class="twinkle" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(Math.random()*1.3+.4).toFixed(2)}" style="animation-delay:${(Math.random()*2.4).toFixed(2)}s"/>`}
+  sk.innerHTML=s;
+})();
+
+/* ---------- sparkles ---------- */
+(function(){
+  const c=$('#sparkles'), x=c.getContext('2d');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let W,H,P=[];
+  const rs=()=>{W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio};
+  rs(); addEventListener('resize',rs);
+  for(let i=0;i<55;i++)P.push({x:Math.random(),y:Math.random(),s:Math.random()*2+.6,v:Math.random()*.0007+.0003,p:Math.random()*6.28});
+  (function f(t){x.clearRect(0,0,W,H);
+    for(const q of P){q.y+=q.v; if(q.y>1){q.y=-.02;q.x=Math.random()}
+      const a=.35+.35*Math.sin(t/600+q.p), px=(q.x+Math.sin(t/3000+q.p)*.01)*W, py=q.y*H, r=q.s*devicePixelRatio;
+      x.fillStyle=`rgba(242,193,78,${a})`; x.beginPath();
+      x.moveTo(px,py-r*2);x.lineTo(px+r*.5,py-r*.5);x.lineTo(px+r*2,py);x.lineTo(px+r*.5,py+r*.5);x.lineTo(px,py+r*2);x.lineTo(px-r*.5,py+r*.5);x.lineTo(px-r*2,py);x.lineTo(px-r*.5,py-r*.5);x.fill();}
+    requestAnimationFrame(f)})(0);
+})();
+
+/* ---------- routing ---------- */
+const views=['inicio','dias','novena','gozos','asistencia'];
+let currentDay = 1;
+function show(v,fromHash){
+  if(!views.includes(v)) v='inicio';
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('active',s.id==='v-'+v));
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.view===v));
+  if(!fromHash){ const h = v==='dias' ? 'dia-'+currentDay : v; if(location.hash!=='#'+h) history.replaceState(null,'','#'+h); }
+  scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>show(b.dataset.view));
+function route(){
+  const h=location.hash.slice(1);
+  const m=h.match(/^dia-([1-9])$/);
+  if(m){renderDay(+m[1]);show('dias',true)} else show(h||'inicio',true);
+}
+addEventListener('hashchange',route);
+
+/* ---------- today ---------- */
+function todayIndex(){
+  const now=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Bogota'}));
+  const start=new Date(2026,11,16), d=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  return Math.round((d-start)/864e5); // 0..8 inside novena
+}
+const ti=todayIndex();
+(function(){
+  const big=$('#cd-big'), small=$('#cd-small'), btn=$('#cd-btn');
+  if(ti<0){const f=-ti; small.textContent='Falta poco'; big.textContent=f===1?'¡Mañana empieza la novena!':`Faltan ${f} días para empezar la novena`; btn.textContent='Ver el día 1'; btn.onclick=()=>goDay(1)}
+  else if(ti<=8){small.textContent='Hoy rezamos'; big.textContent=`Día ${ti+1}: ${DATA.J[ti].tema}`; btn.textContent='Ir al día de hoy'; btn.onclick=()=>goDay(ti+1); currentDay=ti+1}
+  else{small.textContent='Novena 2026'; big.textContent='¡Feliz Navidad! La novena terminó.'; btn.textContent='Ver el día 9'; btn.onclick=()=>goDay(9)}
+})();
+
+/* ---------- grid ---------- */
+(function(){
+  const g=$('#grid9');
+  g.innerHTML=DATA.J.map((j,i)=>`<button class="daycard${ti===i?' today':''}" style="animation-delay:${i*60}ms" data-d="${j.n}">
+    <svg class="ic"><use href="#${ICONS[j.n]}"/></svg>
+    <div class="n">Día ${j.n} · ${j.fecha.split(' ').slice(0,2).join(' ')}</div>
+    <div class="t">${j.tema}</div>
+    <div class="g">Juego: ${DATA.ACT[j.n][0]}</div></button>`).join('');
+  g.querySelectorAll('.daycard').forEach(b=>b.onclick=()=>goDay(+b.dataset.d));
+})();
+
+/* ---------- day view ---------- */
+const dp=$('#daypicker');
+dp.innerHTML=DATA.J.map(j=>`<button class="dp" data-d="${j.n}" aria-label="Día ${j.n}">${j.n}</button>`).join('');
+dp.querySelectorAll('.dp').forEach(b=>b.onclick=()=>goDay(+b.dataset.d));
+function goDay(n){renderDay(n);show('dias')}
+function renderDay(n){
+  currentDay=n; const j=DATA.J[n-1], a=DATA.ACT[String(n)], d=DATA.dias[n-1];
+  dp.querySelectorAll('.dp').forEach(b=>b.setAttribute('aria-current',+b.dataset.d===n));
+  const doneKey='steps-'+n, done=store.get(doneKey,[]);
+  $('#dayview').innerHTML=`
+   <div class="dayhead"><svg><use href="#${ICONS[j.n]}"/></svg><div><div class="date">Día ${j.n} · ${j.fecha}</div><h2>${j.tema}</h2></div></div>
+   <div class="cards">
+    <div class="card">
+     <div class="time">9:15 – 9:50 · Actividad activa</div>
+     <h3><svg><use href="#i-kids"/></svg>${a[0]}</h3>
+     <p>${a[1]}</p>
+     <p style="margin-top:10px;font-weight:700">Qué debemos hacer <span style="font-weight:400;color:var(--muted);font-size:14px">(toquen cada paso al hacerlo)</span></p>
+     <ol class="steps">${a[2].map((s,i)=>`<li class="${done.includes(i)?'done':''}" data-i="${i}"><span class="chk">${i+1}</span><span class="txt">${s}</span></li>`).join('')}</ol>
+     <p class="variant"><b>Variante:</b> ${a[3]}</p>
+    </div>
+    <div style="display:grid;gap:16px;align-content:start;min-width:0">
+     <div class="card paper">
+      <div class="time" style="color:#7a6a4a">10:00 – 10:45 · Durante la Novena</div>
+      <h3><svg><use href="#i-book"/></svg>Consideración del día ${j.n}</h3>
+      <p>${j.cons}</p>
+      <button class="btn" id="readbig">Leer en grande</button>
+     </div>
+    </div>
+   </div>
+   <div class="mini">
+    <div class="card paper"><div class="time" style="color:#7a6a4a">Al final · 10 min · Cartelera de todos</div><h3><svg><use href="#i-star"/></svg>${DATA.CART[n-1][0]}</h3><p>${DATA.CART[n-1][1]}</p></div>
+    <div class="card"><h3><svg><use href="#i-heart"/></svg>Para conversar y compromiso</h3>
+     <p><b>Pregunta:</b> ${j.preg}</p><p style="margin-top:8px"><b>Compromiso:</b> ${j.comp}</p><p style="margin-top:8px"><b>Compartir:</b> ${d[4]}.</p></div>
+   </div>
+   <div class="navrow">
+    <button class="btn ghost" id="prevd" ${n===1?'disabled style="opacity:.4"':''}>← Día ${n-1||''}</button>
+    <button class="btn" id="tonov">Rezar la Novena de este día</button>
+    <button class="btn ghost" id="nextd" ${n===9?'disabled style="opacity:.4"':''}>Día ${n<9?n+1:''} →</button>
+   </div>`;
+  document.querySelectorAll('.steps li').forEach(li=>li.onclick=()=>{
+    li.classList.toggle('done'); const arr=[...document.querySelectorAll('.steps li.done')].map(x=>+x.dataset.i); store.set(doneKey,arr)});
+  $('#readbig').onclick=()=>openOverlay('Consideración del día '+j.n,j.cons);
+  $('#prevd').onclick=()=>n>1&&goDay(n-1);
+  $('#nextd').onclick=()=>n<9&&goDay(n+1);
+  $('#tonov').onclick=()=>{buildNovena();show('novena')};
+  if(location.hash.startsWith('#dia-')&&location.hash!=='#dia-'+n) history.replaceState(null,'','#dia-'+n);
+}
+
+/* ---------- overlay ---------- */
+function openOverlay(t,txt){$('#ov-title').textContent=t;$('#ov-text').innerHTML=txt;$('#overlay').hidden=false;$('#ov-close').focus()}
+$('#ov-close').onclick=()=>$('#overlay').hidden=true;
+$('#overlay').onclick=e=>{if(e.target.id==='overlay')$('#overlay').hidden=true};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#overlay').hidden=true});
+
+/* ---------- novena ---------- */
+const NOV=[
+ ["Inicio",()=>`<p class="prayer">Todos: <i>Por la señal de la Santa Cruz, de nuestros enemigos líbranos, Señor, Dios nuestro. En el nombre del Padre, y del Hijo y del Espíritu Santo. Amén.</i></p><p class="rub">Se puede invitar a los niños a pedir perdón en silencio por algo que hicieron mal, y decir juntos: <i>Perdón, Jesús, ayúdame a ser mejor cada día.</i></p>`],
+ ["Oración para todos los días",()=>`<p class="prayer">Benignísimo Dios de infinita caridad, que tanto amasteis a los hombres, que les disteis en vuestro Hijo la mejor prenda de vuestro amor, para que, hecho hombre en las entrañas de una Virgen, naciese en un pesebre para nuestra salud y remedio; yo, en nombre de todos los mortales, os doy infinitas gracias por tan soberano beneficio. En retorno de él os ofrezco la pobreza, humildad y demás virtudes de vuestro Hijo humanado, suplicándoos por sus divinos méritos, por las incomodidades en que nació y por las tiernas lágrimas que derramó en el pesebre, que dispongáis nuestros corazones con humildad profunda, con amor encendido, con tal desprecio de todo lo terreno, para que Jesús recién nacido tenga en ellos su cuna y more eternamente. Amén.</p><p class="rub">Se reza tres veces el Gloria al Padre.</p>`],
+ ["Consideración del día",()=>{const j=DATA.J[currentDay-1];return `<p class="rub">Día ${j.n} · ${j.tema}</p><p class="prayer">${j.cons}</p><p class="rub">Si hay niños pequeños, se puede dramatizar mientras alguien lee.</p><button class="btn ghost" onclick="openOverlay('Consideración del día ${j.n}',DATA.J[${j.n-1}].cons)">Leer en grande</button>`}],
+ ["Oración a la Santísima Virgen",()=>`<p class="prayer">Soberana María, que por vuestras grandes virtudes y especialmente por vuestra humildad, merecisteis que todo un Dios os escogiese por madre suya, os suplico que vos misma preparéis y dispongáis mi alma, y la de todos los que en este tiempo hiciesen esta novena, para el nacimiento espiritual de vuestro adorado Hijo. ¡Oh dulcísima Madre! Comunicadme algo del profundo recogimiento y divina ternura con que lo aguardasteis vos, para que nos hagáis menos indignos de verle, amarle y adorarle por toda la eternidad. Amén.</p><p class="rub">Se rezan nueve Avemarías. Idea: cada Avemaría la inicia un niño diferente.</p>`],
+ ["Oración a San José",()=>`<p class="prayer">¡Oh santísimo José, esposo de María y padre adoptivo de Jesús! Infinitas gracias doy a Dios porque os escogió para tan soberanos misterios y os adornó con todos los dones proporcionados a tan excelente grandeza. Os ruego, por el amor que tuvisteis al Divino Niño, me abraséis en fervorosos deseos de verle y recibirle sacramentalmente, mientras en su divina esencia le veo y le gozo en el cielo. Amén.</p><p class="rub">Se reza un Padrenuestro, un Avemaría y un Gloria.</p>`],
+ ["Gozos al Niño Dios",()=>`<p>Se cantan los gozos con palmas.</p><button class="btn" onclick="show('gozos')">Abrir los gozos</button>`],
+ ["Oración al Niño Jesús",()=>`<p class="prayer">Acordaos, ¡oh dulcísimo Niño Jesús!, que dijisteis a la venerable Margarita del Santísimo Sacramento, y en persona suya a todos vuestros devotos, estas palabras tan consoladoras para nuestra pobre humanidad agobiada y doliente: «Todo lo que quieras pedir, pídelo por los méritos de mi infancia y nada te será negado». Llenos de confianza en vos, ¡oh Jesús!, que sois la misma verdad, venimos a exponeros toda nuestra miseria. Ayudadnos a llevar una vida santa, para conseguir una eternidad bienaventurada. Concedednos, por los méritos infinitos de vuestra encarnación y de vuestra infancia, la gracia de la cual necesitamos tanto. Nos entregamos a vos, ¡oh Niño omnipotente!, seguros de que no quedará frustrada nuestra esperanza, y de que, en virtud de vuestra divina promesa, acogeréis y despacharéis favorablemente nuestra súplica. Amén.</p><p class="rub">Aquí los niños pueden decir en voz alta una intención: <i>Niño Jesús, te pido por…</i></p>`],
+ ["Villancicos",()=>`<p>Se cantan dos o tres villancicos conocidos por los niños. Sugerencias: <i>Tutaina, Los peces en el río, Campana sobre campana, A la nanita nana, Noche de paz, El tamborilero, Mi burrito sabanero, Antón tiruriru, Ven a cantar.</i></p><p class="rub">Terminen con la señal de la cruz.</p>`]
+];
+let novDone=new Set(), novOpen=0;
+function buildNovena(){
+  $('#acc').innerHTML=NOV.map((s,i)=>`<div class="acc-item${i===novOpen?' open':''}${novDone.has(i)?' done':''}" data-i="${i}">
+   <button class="acc-btn" aria-expanded="${i===novOpen}"><span class="num">${novDone.has(i)?'✓':i+1}</span>${s[0]}${i===2?` <span style="color:var(--muted);font-size:15px;font-family:var(--body);font-weight:600">· día ${currentDay}</span>`:''}<span class="arr">▾</span></button>
+   <div class="acc-body">${s[1]()}<div><button class="btn next">${i<NOV.length-1?'Listo, siguiente':'¡Terminamos!'}</button></div></div></div>`).join('');
+  $('#prog').style.width=(novDone.size/NOV.length*100)+'%';
+  document.querySelectorAll('.acc-item').forEach(it=>{
+    const i=+it.dataset.i;
+    it.querySelector('.acc-btn').onclick=()=>{novOpen=novOpen===i?-1:i;buildNovena()};
+    it.querySelector('.next').onclick=()=>{novDone.add(i);novOpen=i+1<NOV.length?i+1:-1;buildNovena();
+      if(i===NOV.length-1)celebrate();
+      const nx=document.querySelector('.acc-item.open'); if(nx) nx.scrollIntoView({behavior:'smooth',block:'start'})};
+  });
+}
+$('#reset-nov').onclick=()=>{novDone.clear();novOpen=0;buildNovena()};
+function celebrate(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cols=['#f2c14e','#e0485f','#3fae74','#7fb6ff'];
+  for(let i=0;i<40;i++){const s=document.createElement('div');
+    s.style.cssText=`position:fixed;z-index:60;left:${Math.random()*100}vw;top:-20px;width:12px;height:12px;background:${cols[i%4]};clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);pointer-events:none;transition:transform ${2+Math.random()*1.5}s ease-in, opacity 3s`;
+    document.body.appendChild(s);
+    requestAnimationFrame(()=>{s.style.transform=`translate(${(Math.random()-.5)*200}px,${innerHeight+40}px) rotate(${Math.random()*720}deg)`;s.style.opacity='.2'});
+    setTimeout(()=>s.remove(),4000)}
+}
+
+/* ---------- gozos ---------- */
+$('#coro-text').innerHTML=DATA.coro;
+const seq=[]; DATA.estrofas.forEach((e,i)=>{seq.push({t:e,lbl:'Estrofa '+(i+1)}); seq.push({t:DATA.coro,lbl:'Coro · todos',coro:true})});
+let si=0;
+$('#dots').innerHTML=DATA.estrofas.map(()=>'<span></span>').join('');
+function sing(){
+  const v=$('#sing-verse'); const it=seq[si];
+  v.className='verse'+(it.coro?' isCoro':''); v.innerHTML=it.t; void v.offsetWidth; v.classList.add('anim');
+  $('#sing-lbl').textContent=it.lbl;
+  [...$('#dots').children].forEach((d,i)=>d.classList.toggle('on',i===Math.floor(si/2)));
+  $('#sing-prev').disabled=si===0; $('#sing-prev').style.opacity=si===0?.4:1;
+  $('#sing-next').textContent=si===seq.length-1?'Volver al inicio':'Siguiente';
+}
+$('#sing-next').onclick=()=>{si=si<seq.length-1?si+1:0;sing()};
+$('#sing-prev').onclick=()=>{if(si>0){si--;sing()}};
+$('#all-verses').innerHTML=DATA.estrofas.map(e=>`<p>${e}</p>`).join('');
+sing();
+
+/* ---------- asistencia ---------- */
+let kids=store.get('asistencia',[]);
+function renderAtt(){
+  const tb=$('#tbody');
+  if(!kids.length){tb.innerHTML=`<tr><td colspan="11" style="padding:22px;color:var(--muted)">Todavía no hay niños en la lista. Escriban el primer nombre arriba y toquen «Agregar».</td></tr>`}
+  else tb.innerHTML=kids.map((k,i)=>{const [nm,...rest]=k.name.split(',');return `<tr><td class="name">${esc(nm)}${rest.length?`<small>${esc(rest.join(',').trim())}</small>`:''}</td>${k.d.map((on,j)=>`<td><button class="att${on?' on':''}" data-k="${i}" data-j="${j}" aria-label="Día ${16+j}">${on?'✓':''}</button></td>`).join('')}<td><button class="del" data-k="${i}" aria-label="Quitar">✕</button></td></tr>`}).join('');
+  const tot=[0,1,2,3,4,5,6,7,8].map(j=>kids.filter(k=>k.d[j]).length);
+  $('#tfoot').innerHTML=`<td style="text-align:left;padding-left:12px">Total</td>${tot.map(t=>`<td>${t}</td>`).join('')}<td></td>`;
+  tb.querySelectorAll('.att').forEach(b=>b.onclick=()=>{const k=kids[+b.dataset.k];k.d[+b.dataset.j]=!k.d[+b.dataset.j];store.set('asistencia',kids);renderAtt()});
+  tb.querySelectorAll('.del').forEach(b=>b.onclick=()=>{const i=+b.dataset.k; if(b.dataset.sure){kids.splice(i,1);store.set('asistencia',kids);renderAtt()} else {b.dataset.sure=1;b.textContent='¿Quitar?';b.style.color='var(--red)';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='✕';b.style.color=''}},2500)}});
+}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+$('#addform').onsubmit=e=>{e.preventDefault();const v=$('#kidname').value.trim();if(!v)return;kids.push({name:v,d:Array(9).fill(false)});store.set('asistencia',kids);$('#kidname').value='';renderAtt()};
+renderAtt();
+
+/* ---------- start ---------- */
+renderDay(currentDay); buildNovena(); route();
+</script>
+
+</body></html>
